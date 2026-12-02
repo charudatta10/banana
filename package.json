@@ -1,0 +1,20 @@
+{
+  "name": "banana-browser",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun scripts/build.js",
+    "start": "bun scripts/serve.js",
+    "test": "bun test tests"
+  },
+  "dependencies": {
+    "idb": "^8.0.4",
+    "trystero": "0.22.0",
+    "y-indexeddb": "^9.0.12",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "fake-indexeddb": "^6.2.8"
+  }
+}

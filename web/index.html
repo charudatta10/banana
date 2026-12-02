@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14241e"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./banana.svg"><link rel="stylesheet" href="./app.css">
+<title>Banana | Peer workspace</title>
+<main>
+<header><img src="./banana.svg" width="48" height="48" alt=""><h1>Banana</h1></header>
+<p>A browser-owned peer workspace. Edits stay on this device until you connect.</p>
+<section><h2>Room</h2><p>Copy this page's full URL to invite a collaborator. Anyone with the link can join and edit.</p>
+<p>Your public identity: <code id="identity">Loading…</code></p>
+<details><summary>Connection settings</summary>
+<label>Signaling relay (optional wss:// URL)<input id="relay" placeholder="Default: public Nostr relays"></label>
+<label>TURN servers (optional JSON array)<textarea id="ice" placeholder='[{"urls":"turn:example.org","username":"…","credential":"…"}]'></textarea></label>
+</details><button id="join" disabled>Connect to peers</button> <button id="new">New room</button>
+<p id="peers">Offline</p></section>
+<section><h2>Shared entries</h2><form id="edit">
+<label>Key<input id="key" maxlength="128" required></label>
+<label>Value<input id="value" maxlength="4096" required></label><button>Save entry</button></form><ul id="entries"></ul></section>
+<section><h2>Signed journal</h2><form id="append"><label>New entry<input id="text" maxlength="4096" required></label>
+<button>Append</button></form><ul id="journal"></ul></section>
+<section><h2>Files</h2><label>Offer a file while connected<input type="file" id="file" disabled></label>
+<ul id="offers"></ul><h3>Received on this device</h3><ul id="downloads"></ul></section>
+<section><h2>Storage and updates</h2><button id="persist">Request persistent storage</button>
+<label>Install publisher-signed release bundle<input type="file" id="release" accept=".banana"></label></section>
+<p id="status" role="status"></p>
+</main><script type="module" src="./app.js"></script></html>

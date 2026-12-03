@@ -1,6 +1,7 @@
 import {mkdir, copyFile} from 'node:fs/promises'
 import {createPrivateKey, createPublicKey, sign} from 'node:crypto'
-import {assets, digest, manifest} from '../web/release.js'
+import {assets, manifest} from '../web/release.js'
+import {digest} from '../web/digest.js'
 
 await mkdir('dist', {recursive: true})
 async function build(entry, define = {}) {

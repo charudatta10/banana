@@ -1,5 +1,10 @@
 # Banana
 
+[Open the peer workspace on GitHub Pages](https://charudatta10.github.io/banana/).
+Pages serves static assets. WebRTC, Web Crypto, IndexedDB and OPFS run on the
+device; no application server or WASM shim is required. Peers still need a
+signaling relay to find each other and may need TURN to connect.
+
 Banana is a local-first peer workspace that runs in a browser. It replaces the
 native Rust runtime and CLI. Serve the static app once, create records offline,
 and explicitly connect to exchange them with another browser.

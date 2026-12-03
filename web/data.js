@@ -1,4 +1,5 @@
 import {openDB} from 'idb'
+import {digest, hex} from './digest.js'
 
 export const db = openDB('banana-browser-v1', 1, {upgrade(db) {
   db.createObjectStore('identity')
@@ -6,10 +7,8 @@ export const db = openDB('banana-browser-v1', 1, {upgrade(db) {
   db.createObjectStore('heads')
   db.createObjectStore('files')
 }})
-export const bytes = value => new TextEncoder().encode(JSON.stringify(value))
-export const hex = data => Array.from(new Uint8Array(data), n => n.toString(16).padStart(2, '0')).join('')
+const bytes = value => new TextEncoder().encode(JSON.stringify(value))
 const raw = text => Uint8Array.from(text.match(/../g), pair => parseInt(pair, 16))
-export const hash = async data => hex(await crypto.subtle.digest('SHA-256', data))
 
 export async function identity() {
   const store = await db
@@ -36,8 +35,8 @@ export async function verify(id, signature, data) {
 // tree and one domain-separated leaf. Signing binds the root to room and writer.
 const empty = {n: 0, root: ''}
 async function nextRoot(previous, text) {
-  const leaf = await hash(bytes(['leaf', text]))
-  return hash(bytes(['node', previous, leaf]))
+  const leaf = await digest(bytes(['leaf', text]))
+  return digest(bytes(['node', previous, leaf]))
 }
 const header = (room, record) => ['banana-log-v1', room, record.id, record.n, record.root]
 export async function head(room, id) {

@@ -1,7 +1,8 @@
 import 'fake-indexeddb/auto'
 import {expect, test} from 'bun:test'
 import {identity, head, append, accept, db} from '../web/data.js'
-import {validate, manifest, digest, assets} from '../web/release.js'
+import {validate, manifest, assets} from '../web/release.js'
+import {digest} from '../web/digest.js'
 
 test('identity persists; journal verifies links, writer and room before committing', async () => {
   const keys = await identity()
